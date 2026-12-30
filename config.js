@@ -3,7 +3,7 @@
 window.LOJA = {
   precoOriginal: 22990,
   preco: 8990,
-  checkout: "https://seguro.ofertasdeaniversario.shop/api/public/shopify?product=162131632474&store=1621",
+  checkout: "https://checkout.ofertavirada.shop/VCCL1O8SDDCN",
   whatsapp: "+55 11 93440-3846",
   cores: [
     {id: "rose", nome: "Rosé", hex: "#e3a8a0"},
