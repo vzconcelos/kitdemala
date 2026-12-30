@@ -142,6 +142,568 @@
         </div>
       </div>
     </section>
+
+<!-- INÍCIO DAS AVALIAÇÕES -->
+<style>
+.avaliacoes-kit {
+    background: #fff;
+    padding: 25px;
+    margin: 15px auto;
+    max-width: 1200px;
+    font-family: Arial, sans-serif;
+    color: #333;
+    box-sizing: border-box;
+}
+
+.avaliacoes-kit * {
+    box-sizing: border-box;
+    cursor: default;
+}
+
+.avaliacoes-kit h2 {
+    font-size: 18px;
+    font-weight: 500;
+    margin: 0 0 15px;
+}
+
+.av-fonte {
+    font-size: 12px;
+    color: #777;
+    margin-bottom: 15px;
+}
+
+.av-resumo {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    background: #fffbf8;
+    border: 1px solid #f9ede5;
+    padding: 25px;
+    margin-bottom: 15px;
+}
+
+.av-nota {
+    text-align: center;
+    color: #ee4d2d;
+    white-space: nowrap;
+}
+
+.av-nota strong {
+    font-size: 32px;
+    font-weight: 400;
+}
+
+.av-estrelas {
+    color: #ee4d2d;
+    font-size: 15px;
+    letter-spacing: 1px;
+    margin: 4px 0;
+}
+
+.av-nota .av-estrelas {
+    font-size: 22px;
+}
+
+.av-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    pointer-events: none;
+}
+
+.av-filtros span {
+    background: #fff;
+    border: 1px solid #ddd;
+    padding: 8px 15px;
+    font-size: 13px;
+    border-radius: 2px;
+    text-align: center;
+}
+
+.av-filtros .av-ativo {
+    border-color: #ee4d2d;
+    color: #ee4d2d;
+}
+
+.av-item {
+    display: flex;
+    gap: 15px;
+    padding: 22px 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.av-avatar {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    border-radius: 50%;
+    background: #eee;
+    color: #777;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+.av-conteudo {
+    flex: 1;
+    min-width: 0;
+}
+
+.av-nome {
+    font-size: 13px;
+    color: #222;
+}
+
+.av-data {
+    color: #888;
+    font-size: 12px;
+    margin-bottom: 14px;
+}
+
+.av-comentario {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.av-comentario p {
+    margin: 5px 0;
+}
+
+.av-comentario span {
+    color: #888;
+}
+
+.av-fotos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 12px 0;
+    pointer-events: none;
+}
+
+.av-fotos img {
+    width: 75px;
+    height: 75px;
+    object-fit: cover;
+    border-radius: 2px;
+    user-select: none;
+    pointer-events: none;
+}
+
+.av-resposta {
+    background: #f5f5f5;
+    padding: 13px;
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #555;
+}
+
+.av-resposta strong {
+    display: block;
+    color: #333;
+    margin-bottom: 6px;
+    font-size: 13px;
+}
+
+.av-curtidas {
+    color: #999;
+    margin-top: 16px;
+    font-size: 12px;
+    pointer-events: none;
+}
+
+.av-paginacao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 30px;
+    color: #999;
+    font-size: 16px;
+    pointer-events: none;
+    user-select: none;
+}
+
+.av-paginacao span {
+    padding: 5px 9px;
+}
+
+.av-paginacao .av-pagina-ativa {
+    background: #ee4d2d;
+    color: #fff;
+    border-radius: 2px;
+    padding: 5px 15px;
+}
+
+@media (max-width: 768px) {
+    .avaliacoes-kit {
+        padding: 14px;
+    }
+
+    .avaliacoes-kit h2 {
+        font-size: 16px;
+    }
+
+    .av-resumo {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 14px;
+    }
+
+    .av-nota {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .av-nota strong {
+        font-size: 26px;
+    }
+
+    .av-nota .av-estrelas {
+        font-size: 18px;
+    }
+
+    .av-filtros {
+        gap: 6px;
+    }
+
+    .av-filtros span {
+        font-size: 11px;
+        padding: 7px 9px;
+    }
+
+    .av-item {
+        gap: 9px;
+        padding: 18px 0;
+    }
+
+    .av-avatar {
+        width: 30px;
+        height: 30px;
+        min-width: 30px;
+        font-size: 13px;
+    }
+
+    .av-comentario {
+        font-size: 13px;
+    }
+
+    .av-data {
+        font-size: 11px;
+    }
+
+    .av-fotos {
+        gap: 5px;
+    }
+
+    .av-fotos img {
+        width: 58px;
+        height: 58px;
+    }
+
+    .av-resposta {
+        font-size: 12px;
+        padding: 10px;
+    }
+
+    .av-paginacao {
+        gap: 5px;
+        font-size: 14px;
+    }
+
+    .av-paginacao span {
+        padding: 5px 7px;
+    }
+}
+</style>
+
+<section class="avaliacoes-kit">
+
+    <h2>Avaliações do Produto</h2>
+
+    <div class="av-fonte">
+        Avaliações do anúncio original na Shopee.
+        Seleção de comentários sobre diferentes versões do kit.
+    </div>
+
+    <!-- RESUMO DAS AVALIAÇÕES -->
+    <div class="av-resumo">
+
+        <div class="av-nota">
+            <div>
+                <strong>4,9</strong> de 5
+            </div>
+            <div class="av-estrelas">★★★★★</div>
+        </div>
+
+        <div class="av-filtros">
+            <span class="av-ativo">Tudo (225)</span>
+            <span>5 Estrelas (210)</span>
+            <span>4 Estrelas (9)</span>
+            <span>3 Estrelas (3)</span>
+            <span>2 Estrelas (2)</span>
+            <span>1 Estrela (1)</span>
+            <span>Com Comentários (75)</span>
+            <span>Com Mídia (84)</span>
+        </div>
+
+    </div>
+
+    <!-- AVALIAÇÃO 01 -->
+    <div class="av-item">
+
+        <div class="av-avatar">J</div>
+
+        <div class="av-conteudo">
+
+            <div class="av-nome">jessicaca1198</div>
+
+            <div class="av-estrelas">★★★★★</div>
+
+            <div class="av-data">
+                03/12/2026 12:14 | Variação: Preto, 21+19.5+12inch
+            </div>
+
+            <div class="av-comentario">
+                <p><span>Capacidade:</span> a maior e um pouco grande</p>
+                <p><span>Visual sugerido:</span> linda o design dela a cor viva material nao e aquelas coisa mas se cuida da para usar bom tempo</p>
+                <p><span>Custo-benefício:</span> preço bom pelas 3</p>
+            </div>
+
+            <div class="av-fotos">
+                <img src="originais/01-jessicaca1198/foto-1.webp" alt="Kit preto" loading="lazy">
+                <img src="originais/01-jessicaca1198/foto-2.webp" alt="Malas pretas" loading="lazy">
+                <img src="originais/01-jessicaca1198/foto-3.webp" alt="Embalagem" loading="lazy">
+                <img src="originais/01-jessicaca1198/foto-4.webp" alt="Kit recebido" loading="lazy">
+            </div>
+
+            <div class="av-resposta">
+                <strong>Resposta do vendedor original</strong>
+                Oi! Muito obrigada pelo carinho e pelo feedback!
+                Ficamos super felizes em saber que você gostou.
+                Esperamos te ver por aqui novamente. Um abraço! 🥰
+            </div>
+
+            <div class="av-curtidas">👍 33</div>
+
+        </div>
+    </div>
+
+    <!-- AVALIAÇÃO 02 -->
+    <div class="av-item">
+
+        <div class="av-avatar">M</div>
+
+        <div class="av-conteudo">
+
+            <div class="av-nome">marlonveroni</div>
+
+            <div class="av-estrelas">★★★★★</div>
+
+            <div class="av-data">
+                10/12/2026 09:59 | Variação: Vinho, 21+19.5+14inch
+            </div>
+
+            <div class="av-comentario">
+                <p><span>Capacidade:</span> O tamanho é bom</p>
+                <p><span>Resistência:</span> Parece ser resistente</p>
+                <p><span>Estilo:</span> Gostei do estilo.</p>
+                <p>Só que na compra que eu fiz eu pedi uma cor e veio outra, mas está ok.</p>
+            </div>
+
+            <div class="av-fotos">
+                <img src="originais/02-marlonveroni/foto-1.webp" alt="Interior da mala" loading="lazy">
+                <img src="originais/02-marlonveroni/foto-2.webp" alt="Compartimentos" loading="lazy">
+                <img src="originais/02-marlonveroni/foto-3.webp" alt="Mala aberta" loading="lazy">
+            </div>
+
+            <div class="av-resposta">
+                <strong>Resposta do vendedor original</strong>
+                Oi! Muito obrigada pelo carinho e pelo feedback!
+                Ficamos super felizes em saber que você gostou.
+                Esperamos te ver por aqui novamente. Um abraço! 🥰
+            </div>
+
+            <div class="av-curtidas">👍 17</div>
+
+        </div>
+    </div>
+
+    <!-- AVALIAÇÃO 03 -->
+    <div class="av-item">
+
+        <div class="av-avatar">J</div>
+
+        <div class="av-conteudo">
+
+            <div class="av-nome">jessykinha708</div>
+
+            <div class="av-estrelas">★★★★★</div>
+
+            <div class="av-data">
+                11/12/2026 18:04 | Variação: Branco com Rosa, 20.5+19+13inch
+            </div>
+
+            <div class="av-comentario">
+                <p><span>Capacidade:</span> ela e linda,estou apaixonada ansiosa pra próxima compra super recomendo parabéns a loja ,comprei ontem e chegou hj muito rapido</p>
+                <p><span>Material:</span> maravilhoso</p>
+            </div>
+
+            <div class="av-fotos">
+                <img src="originais/03-jessykinha708/foto-1.webp" alt="Kit branco com rosa" loading="lazy">
+                <img src="originais/03-jessykinha708/foto-2.webp" alt="Detalhes das rodas" loading="lazy">
+            </div>
+
+            <div class="av-resposta">
+                <strong>Resposta do vendedor original</strong>
+                Oi! Muito obrigada pelo carinho e pelo feedback!
+                Ficamos super felizes em saber que você gostou.
+                Esperamos te ver por aqui novamente. Um abraço! 🥰
+            </div>
+
+            <div class="av-curtidas">👍 11</div>
+
+        </div>
+    </div>
+
+    <!-- AVALIAÇÃO 04 -->
+    <div class="av-item">
+
+        <div class="av-avatar">N</div>
+
+        <div class="av-conteudo">
+
+            <div class="av-nome">nilce2293</div>
+
+            <div class="av-estrelas">★★★★★</div>
+
+            <div class="av-data">
+                21/12/2026 17:11 | Variação: Rosa, 21+19.5+14inch
+            </div>
+
+            <div class="av-comentario">
+                <p><span>Capacidade:</span> 21/19,5/14</p>
+                <p><span>Resistência:</span> muito boa</p>
+                <p><span>Estilo:</span> elegante</p>
+
+                <p>
+                    Muito bonitas e resistentes<br>
+                    Chegaram antes do prazo<br>
+                    Super indico
+                </p>
+            </div>
+
+            <div class="av-fotos">
+                <img src="originais/04-nilce2293/foto-1.webp" alt="Mala rosa" loading="lazy">
+                <img src="originais/04-nilce2293/foto-2.webp" alt="Detalhes da mala rosa" loading="lazy">
+            </div>
+
+            <div class="av-resposta">
+                <strong>Resposta do vendedor original</strong>
+                Oi! Muito obrigada pelo carinho e pelo feedback!
+                Ficamos super felizes em saber que você gostou.
+                Esperamos te ver por aqui novamente. Um abraço! 🥰
+            </div>
+
+            <div class="av-curtidas">👍 2</div>
+
+        </div>
+    </div>
+
+    <!-- AVALIAÇÃO 05 -->
+    <div class="av-item">
+
+        <div class="av-avatar">E</div>
+
+        <div class="av-conteudo">
+
+            <div class="av-nome">ednilda.borges</div>
+
+            <div class="av-estrelas">★★★★★</div>
+
+            <div class="av-data">
+                18/12/2026 08:59 | Variação: Rosa, 21+19.5+14inch
+            </div>
+
+            <div class="av-comentario">
+                <p><span>Capacidade:</span> são bastante espaçosas, cabem muita coisa.</p>
+                <p><span>Resistência:</span> material bom,resistente.</p>
+                <p><span>Estilo:</span> malas estilosas e elegantes.</p>
+                <p>gostei muito, vou comprar depois a maior, da mesma cor pra ter todos os tamanhos.</p>
+            </div>
+
+            <div class="av-fotos">
+                <img src="originais/05-ednilda.borges/foto-1.webp" alt="Conjunto de malas rosa" loading="lazy">
+                <img src="originais/05-ednilda.borges/foto-2.webp" alt="Acabamento da mala" loading="lazy">
+            </div>
+
+            <div class="av-resposta">
+                <strong>Resposta do vendedor original</strong>
+                Oi! Muito obrigada pelo carinho e pelo feedback!
+                Ficamos super felizes em saber que você gostou.
+                Esperamos te ver por aqui novamente. Um abraço! 🥰
+            </div>
+
+            <div class="av-curtidas">👍 2</div>
+
+        </div>
+    </div>
+
+    <!-- AVALIAÇÃO 06 -->
+    <div class="av-item">
+
+        <div class="av-avatar">M</div>
+
+        <div class="av-conteudo">
+
+            <div class="av-nome">millenanunes964</div>
+
+            <div class="av-estrelas">★★★★★</div>
+
+            <div class="av-data">
+                20/12/2026 17:08 | Variação: Preto, 21+19.5+14inch
+            </div>
+
+            <div class="av-comentario">
+                <p>Veio um parafuso solto mas acho que tem como arrumar. Boa qualidade e bom espaço interno.</p>
+            </div>
+
+            <div class="av-fotos">
+                <img src="originais/06-millenanunes964/foto-1.webp" alt="Kit de malas preto recebido" loading="lazy">
+            </div>
+
+            <div class="av-resposta">
+                <strong>Resposta do vendedor original</strong>
+                Oi! Muito obrigada pelo carinho e pelo feedback!
+                Ficamos super felizes em saber que você gostou.
+                Esperamos te ver por aqui novamente. Um abraço! 🥰
+            </div>
+
+            <div class="av-curtidas">👍 2</div>
+
+        </div>
+    </div>
+
+    <!-- PAGINAÇÃO APENAS VISUAL -->
+    <div class="av-paginacao" aria-hidden="true">
+        <span>‹</span>
+        <span class="av-pagina-ativa">1</span>
+        <span>2</span>
+        <span>3</span>
+        <span>4</span>
+        <span>5</span>
+        <span>...</span>
+        <span>›</span>
+    </div>
+
+</section>
+<!-- FIM DAS AVALIAÇÕES -->
+    
   </main>
   <dialog id="viewer" aria-label="Fotos ampliadas">
     <div class="lightbox">
