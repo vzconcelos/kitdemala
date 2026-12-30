@@ -813,6 +813,68 @@
     </div>
 
 </footer>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
 
+    const fotos = [
+        [
+            "foto-1.webp",
+            "foto-2.webp",
+            "foto-3.webp",
+            "foto-4.webp"
+        ],
+        [
+            "foto-1 (2).webp",
+            "foto-2 (3).webp",
+            "foto-3 (4).webp"
+        ],
+        [
+            "foto-1 (6).webp",
+            "foto-2 (7).webp"
+        ],
+        [
+            "foto-1 (9).webp",
+            "foto-2 (10).webp"
+        ],
+        [
+            "foto-1 (12).webp",
+            "foto-2 (13).webp"
+        ],
+        [
+            "foto-1 (15).webp"
+        ]
+    ];
+
+    const avaliacoes = document.querySelectorAll(".av-fotos");
+
+    avaliacoes.forEach((galeria, indice) => {
+
+        if (!fotos[indice]) return;
+
+        galeria.innerHTML = "";
+
+        fotos[indice].forEach(nome => {
+
+            const img = document.createElement("img");
+
+            img.src = "./" + encodeURIComponent(nome);
+            img.alt = "Foto da avaliação";
+            img.loading = "lazy";
+            img.draggable = false;
+
+            img.style.width = "70px";
+            img.style.height = "70px";
+            img.style.objectFit = "cover";
+            img.style.borderRadius = "3px";
+            img.style.pointerEvents = "none";
+
+            galeria.appendChild(img);
+
+        });
+
+    });
+
+});
+</script>
 </body>
 </html>
